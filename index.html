@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salón del Reino - Rivas, Nicaragua</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #1e3a5f 0%, #2d5a87 50%, #3d7ab5 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .scroll-smooth {
+            scroll-behavior: smooth;
+        }
+        
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 scroll-smooth">
+    <header class="gradient-bg text-white py-6 shadow-xl sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4">                                                        
+                <div>
+                    <h1 class="text-2xl md:text-3xl font-bold">Salón del Reino</h1>
+                    <p class="text-blue-200"><i class="fas fa-map-marker-alt mr-2"></i>Rivas, Rivas, Nicaragua</p>
+                </div>
+                <div class="flex gap-3">
+                    <a href="https://jw.org" target="_blank" class="bg-white text-blue-800 px-4 py-2 rounded-full font-semibold hover:bg-blue-100 transition flex items-center gap-2">
+                        <i class="fas fa-globe"></i> JW.ORG
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="container mx-auto px-4 py-6">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <a href="#" onclick="openWhatsApp()" class="bg-green-500 hover:bg-green-600 text-white p-4 rounded-xl flex flex-col items-center justify-center gap-2 card-hover shadow-lg">
+                <i class="fab fa-whatsapp text-4xl"></i>
+                <span class="font-semibold text-center">Grupo WhatsApp</span>
+            </a>
+            <a href="#" onclick="openZoom()" class="bg-blue-500 hover:bg-blue-600 text-white p-4 rounded-xl flex flex-col items-center justify-center gap-2 card-hover shadow-lg">
+                <i class="fas fa-video text-4xl"></i>
+                <span class="font-semibold text-center">Zoom</span>
+            </a>
+            <a href="https://jw.org" target="_blank" class="bg-purple-600 hover:bg-purple-700 text-white p-4 rounded-xl flex flex-col items-center justify-center gap-2 card-hover shadow-lg">
+                <i class="fas fa-book-open text-4xl"></i>
+                <span class="font-semibold text-center">JW.ORG</span>
+            </a>
+            <a href="#reuniones" class="bg-orange-500 hover:bg-orange-600 text-white p-4 rounded-xl flex flex-col items-center justify-center gap-2 card-hover shadow-lg">
+                <i class="fas fa-calendar-alt text-4xl"></i>
+                <span class="font-semibold text-center">Reuniones</span>
+            </a>
+        </div>
+    </section>
+
+    <section class="container mx-auto px-4 pb-4">
+        <div class="bg-gradient-to-r from-blue-600 to-blue-800 rounded-xl p-6 text-white shadow-xl">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                    <i class="fas fa-video text-5xl"></i>
+                    <div>
+                        <h3 class="text-xl font-bold">Reuniones por Zoom</h3>
+                        <p class="text-blue-200">Únete desde cualquier lugar</p>
+                    </div>
+                </div>
+                <div class="bg-white/20 backdrop-blur rounded-lg p-4 text-center">
+                    <p class="text-sm text-blue-200">ID de Reunión</p>
+                    <p class="text-2xl font-bold">281 914 4000</p>
+                    <p class="text-sm text-blue-200 mt-2">Código de Acceso</p>
+                    <p class="text-xl font-bold">288124</p>
+                </div>
+                <button onclick="openZoom()" class="bg-white text-blue-800 px-6 py-3 rounded-full font-bold hover:bg-blue-100 transition pulse-animation">
+                    <i class="fas fa-sign-in-alt mr-2"></i>Unirse Ahora
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section id="reuniones" class="container mx-auto px-4 py-6">
+        <div class="grid md:grid-cols-2 gap-6">
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
+                <div class="bg-teal-600 text-white p-4">
+                    <h2 class="text-xl font-bold flex items-center gap-2">
+                        <i class="fas fa-clock"></i> Horario de Reuniones
+                    </h2>
+                </div>
+                <div class="p-6">
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4 p-4 bg-teal-50 rounded-lg">
+                            <div class="bg-teal-600 text-white p-3 rounded-full">
+                                <i class="fas fa-book"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-gray-800">Reunión entre semana</h3>
+                                <p class="text-teal-700 font-semibold">Miércoles - 5:30 PM</p>
+                                <p class="text-sm text-gray-600">Vida y Ministerio Cristianos</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 p-4 bg-blue-50 rounded-lg">
+                            <div class="bg-blue-600 text-white p-3 rounded-full">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-gray-800">Reunión de fin de semana</h3>
+                                <p class="text-blue-700 font-semibold">Sábado - 5:30 PM</p>
+                                <p class="text-sm text-gray-600">Estudio de La Atalaya</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
+                <div class="bg-red-600 text-white p-4">
+                    <h2 class="text-xl font-bold flex items-center gap-2">
+                        <i class="fas fa-map-marker-alt"></i> Ubicación del Salón del Reino
+                    </h2>
+                </div>
+                <div class="p-6">
+                    <div class="bg-gray-100 rounded-lg p-4 mb-4">
+                        <p class="text-gray-700 leading-relaxed">
+                            <i class="fas fa-location-dot text-red-600 mr-2"></i>
+                            <strong>Dirección:</strong><br>
+                            Salón del Reino de los Testigos de Jehová<br>
+                            Rivas, Rivas, Nicaragua
+                        </p>
+                    </div>
+                    <a href="https://maps.google.com/?q=Rivas,Nicaragua,Salon+del+Reino" target="_blank" class="w-full bg-red-600 text-white py-3 rounded-lg font-semibold hover:bg-red-700 transition flex items-center justify-center gap-2">
+                        <i class="fas fa-directions"></i> Ver en Google Maps
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container mx-auto px-4 py-6">
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+            <div class="flex flex-wrap border-b bg-gray-50">
+                <button onclick="showTab('anuncios')" class="tab-btn flex-1 min-w-[120px] py-4 px-4 font-semibold text-gray-600 hover:text-blue-600 hover:bg-blue-50 transition border-b-2 border-transparent" data-tab="anuncios">
+                    <i class="fas fa-bullhorn mr-2"></i>Anuncios
+                </button>
+                <button onclick="showTab('cartas')" class="tab-btn flex-1 min-w-[120px] py-4 px-4 font-semibold text-gray-600 hover:text-blue-600 hover:bg-blue-50 transition border-b-2 border-transparent" data-tab="cartas">
+                    <i class="fas fa-envelope mr-2"></i>Cartas
+                </button>
+                <button onclick="showTab('especiales')" class="tab-btn flex-1 min-w-[120px] py-4 px-4 font-semibold text-gray-600 hover:text-blue-600 hover:bg-blue-50 transition border-b-2 border-transparent" data-tab="especiales">
+                    <i class="fas fa-star mr-2"></i>Especiales
+                </button>
+                <button onclick="showTab('asambleas')" class="tab-btn flex-1 min-w-[120px] py-4 px-4 font-semibold text-gray-600 hover:text-blue-600 hover:bg-blue-50 transition border-b-2 border-transparent" data-tab="asambleas">
+                    <i class="fas fa-building mr-2"></i>Asambleas
+                </button>
+            </div>
+
+            <div class="p-6">
+                <div id="anuncios" class="tab-content active">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-2">
+                        <i class="fas fa-bullhorn text-blue-600"></i> Anuncios de la Congregación
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="bg-yellow-50 border-l-4 border-yellow-500 p-4 rounded-r-lg">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <span class="bg-yellow-500 text-white text-xs px-2 py-1 rounded-full">Nuevo</span>
+                                    <h4 class="font-bold text-gray-800 mt-2">Programa de predicación especial</h4>
+                                    <p class="text-gray-600 mt-1">Se invita a todos los publicadores a participar en la campaña especial de este mes.</p>
+                                </div>
+                                <span class="text-sm text-gray-500">Hoy</span>
+                            </div>
+                        </div>
+                        <div class="bg-blue-50 border-l-4 border-blue-500 p-4 rounded-r-lg">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h4 class="font-bold text-gray-800">Limpieza del Salón del Reino</h4>
+                                    <p class="text-gray-600 mt-1">El grupo 3 está asignado para la limpieza de esta semana.</p>
+                                </div>
+                                <span class="text-sm text-gray-500">Esta semana</span>
+                            </div>
+                        </div>
+                        <div class="bg-green-50 border-l-4 border-green-500 p-4 rounded-r-lg">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h4 class="font-bold text-gray-800">Informe del mes</h4>
+                                    <p class="text-gray-600 mt-1">Recuerden entregar sus informes de predicación al principio del mes.</p>
+                                </div>
+                                <span class="text-sm text-gray-500">Mensual</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="cartas" class="tab-content">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-2">
+                        <i class="fas fa-envelope text-purple-600"></i> Cartas de la Sucursal
+                    </h3>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="bg-purple-50 p-5 rounded-xl border border-purple-200 card-hover cursor-pointer">
+                            <div class="flex items-center gap-3 mb-3">
+                                <i class="fas fa-file-alt text-3xl text-purple-600"></i>
+                                <div>
+                                    <h4 class="font-bold text-gray-800">Carta a los ancianos</h4>
+                                    <p class="text-sm text-gray-500">Enero 2025</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-600 text-sm">Instrucciones actualizadas para el cuerpo de ancianos.</p>
+                        </div>
+                        <div class="bg-indigo-50 p-5 rounded-xl border border-indigo-200 card-hover cursor-pointer">
+                            <div class="flex items-center gap-3 mb-3">
+                                <i class="fas fa-file-alt text-3xl text-indigo-600"></i>
+                                <div>
+                                    <h4 class="font-bold text-gray-800">Carta a todas las congregaciones</h4>
+                                    <p class="text-sm text-gray-500">Diciembre 2024</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-600 text-sm">Reunión especial 2026 con motivos de la visita a la sucursal de Centroamérica. Sábado 14 de febrero del 2026.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="especiales" class="tab-content">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-2">
+                        <i class="fas fa-star text-yellow-500"></i> Reuniones Especiales
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="bg-gradient-to-r from-yellow-400 to-orange-400 p-6 rounded-xl text-white">
+                            <div class="flex items-center gap-4">
+                                <i class="fas fa-wine-glass text-5xl"></i>
+                                <div>
+                                    <h4 class="text-xl font-bold">Conmemoración de la Muerte de Cristo</h4>
+                                    <p class="text-yellow-100">Jueves 2 de abril</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-gradient-to-r from-blue-500 to-purple-500 p-6 rounded-xl text-white">
+                            <div class="flex items-center gap-4">
+                                <i class="fas fa-microphone text-5xl"></i>
+                                <div>
+                                    <h4 class="text-xl font-bold">Discurso Público Especial</h4>
+                                    <p class="text-blue-100">Pendiente de programación</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="asambleas" class="tab-content">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-2">
+                        <i class="fas fa-building text-red-600"></i> Asambleas
+                    </h3>
+                    <div class="bg-gradient-to-r from-red-500 to-pink-500 p-6 rounded-xl text-white mb-4">
+                        <div class="flex flex-col md:flex-row items-center gap-6">
+                            <i class="fas fa-landmark text-6xl"></i>
+                            <div>
+                                <h4 class="text-2xl font-bold">Salón de Asambleas</h4>
+                                <p class="text-red-100 flex items-center gap-2 mt-2">
+                                    <i class="fas fa-map-marker-alt"></i> Ticuantepe, Nicaragua
+                                </p>
+                                <a href="https://maps.google.com/?q=Ticuantepe,Nicaragua,Salon+de+Asambleas" target="_blank" class="inline-block mt-3 bg-white text-red-600 px-4 py-2 rounded-full font-semibold hover:bg-red-100 transition">
+                                    <i class="fas fa-directions mr-2"></i>Cómo llegar
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="bg-orange-50 p-5 rounded-xl border border-orange-200">
+                            <h5 class="font-bold text-gray-800 flex items-center gap-2">
+                                <i class="fas fa-calendar text-orange-500"></i> Asamblea de Circuito
+                            </h5>
+                            <p class="text-gray-600 mt-2">Sábado 27 de diciembre del 2025.</p>
+                        </div>
+                        <div class="bg-teal-50 p-5 rounded-xl border border-teal-200">
+                            <h5 class="font-bold text-gray-800 flex items-center gap-2">
+                                <i class="fas fa-globe text-teal-500"></i> Asamblea Regional
+                            </h5>
+                            <p class="text-gray-600 mt-2">Fecha por confirmar</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container mx-auto px-4 py-6">
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+            <div class="bg-gradient-to-r from-green-600 to-teal-600 text-white p-4">
+                <h2 class="text-xl font-bold flex items-center gap-2">
+                    <i class="fas fa-walking"></i> Días de Predicación
+                </h2>
+            </div>
+            <div class="p-6">
+                <div class="grid md:grid-cols-3 lg:grid-cols-4 gap-4">
+                    <div class="bg-green-50 p-4 rounded-xl border-2 border-green-200">
+                        <div class="text-center">
+                            <span class="bg-green-600 text-white px-3 py-1 rounded-full text-sm font-bold">Miércoles</span>
+                            <p class="text-2xl font-bold text-gray-800 mt-3">8:30 AM</p>
+                            <p class="text-gray-600 mt-2"><i class="fas fa-map-pin text-green-600"></i> Casa de Hno. Cortez</p>
+                        </div>
+                    </div>
+                    <div class="bg-blue-50 p-4 rounded-xl border-2 border-blue-200">
+                        <div class="text-center">
+                            <span class="bg-blue-600 text-white px-3 py-1 rounded-full text-sm font-bold">Jueves.</span>
+                            <p class="text-2xl font-bold text-gray-800 mt-3">8.30 AM</p>
+                            <p class="text-gray-600 mt-2"><i class="fas fa-map-pin text-blue-600"></i> Casa de Hno. Grillo</p>
+                        </div>
+                    </div>
+                    <div class="bg-purple-50 p-4 rounded-xl border-2 border-purple-200">
+                        <div class="text-center">
+                            <span class="bg-purple-600 text-white px-3 py-1 rounded-full text-sm font-bold">Viernes</span>
+                            <p class="text-2xl font-bold text-gray-800 mt-3">8:30 AM</p>
+                            <p class="text-gray-600 mt-2"><i class="fas fa-map-pin text-purple-600"></i> Casa Hno. Victor</p>
+                        </div>
+                    </div>
+                    <div class="bg-orange-50 p-4 rounded-xl border-2 border-orange-200">
+                        <div class="text-center">
+                            <span class="bg-orange-600 text-white px-3 py-1 rounded-full text-sm font-bold">Sábado</span>
+                            <p class="text-2xl font-bold text-gray-800 mt-3">8:30 AM</p>
+                            <p class="text-gray-600 mt-2"><i class="fas fa-map-pin text-orange-600"></i> Casa Hno. Victor</p>
+                        </div>
+                    </div>
+                    <div class="bg-yellow-50 p-4 rounded-xl border-2 border-yellow-200">
+                        <div class="text-center">
+                            <span class="bg-yellow-500 text-white px-3 py-1 rounded-full text-sm font-bold">Domingo </span>
+                            <p class="text-2xl font-bold text-gray-800 mt-3">8:30 AM</p>
+                            <p class="text-gray-600 mt-2"><i class="fas fa-map-pin text-yellow-600"></i> Grupos</p>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-center text-gray-500 mt-4 text-sm">
+                    <i class="fas fa-info-circle"></i> Los horarios pueden variar. Consulte con el superintendente de servicio.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="container mx-auto px-4 py-6">
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+            <div class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white p-4">
+                <h2 class="text-xl font-bold flex items-center gap-2">
+                    <i class="fas fa-clipboard-list"></i> Asignaciones de las Reuniones
+                </h2>
+            </div>
+            <div class="p-6">
+                <div class="flex flex-wrap gap-2 mb-6">
+                    <button onclick="showWeek('semana1')" class="week-btn bg-indigo-600 text-white px-4 py-2 rounded-full font-semibold" data-week="semana1">Esta Semana</button>
+                    <button onclick="showWeek('semana2')" class="week-btn bg-gray-200 text-gray-700 px-4 py-2 rounded-full font-semibold hover:bg-gray-300" data-week="semana2">Próxima Semana</button>
+                </div>
+
+                <div id="semana1" class="week-content">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="border-2 border-teal-200 rounded-xl overflow-hidden">
+                            <div class="bg-teal-600 text-white p-3">
+                                <h3 class="font-bold"><i class="fas fa-book mr-2"></i>Vida y Ministerio Cristianos - Miércoles</h3>
+                            </div>
+                            <div class="p-4 space-y-3">
+                                <div class="flex justify-between items-center p-2 bg-gray-50 rounded">
+                                    <span class="text-gray-600">Presidente:</span>
+                                    <span class="font-semibold">Lesther Tercero</span>
+                                </div>
+                                <div class="flex justify-between items-center p-2 bg-gray-50 rounded">
+                                    <span class="text-gray-600">Oración inicial:</span>
+                                    <span class="font-semibold">Guido Gomes</span>
+                                </div>
+                                <div class="flex justify-between items-center p-2 bg-gray-50 rounded">
+                                    <span class="text-gray-600">Tesoros de la Biblia:</span>
+                                    <span class="font-semibold">Santiago Padilla</span>
+                                </div>
+                                <div class="flex justify-between items-center p-2 bg-gray-50 rounded">
+                                    <span class="text-gray-600">Perlas escondidas:</span>
+                                    <span class="font-semibold">Jorge Mairena</span>
+                                </div>
+                                <div class="flex justify-between items-center p-2 bg-gray-50 rounded">
+                                    <span class="text-gray-600">Lectura de la Biblia:</span>
+                                    <span class="font-semibold">Jorge Mairena JR</span>
+                                </div>
+                                <div class="flex justify-between items-center p-2 bg-gray-50 rounded">
+                                    <span class="text-gray-600">Estudio bíblico:</span>
+                                    <span class="font-semibold">Manuel Victor</span>
+                                </div>
+                                <div class="flex justify-between items-center p-2 bg-gray-50 rounded">
+                                    <span class="text-gray-600">Oración final:</span>
+                                    <span class="font-semibold">Lesther Tercero</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="border-2 border-blue-200 rounded-xl overflow-hidden">
+                            <div class="bg-blue-600 text-white p-3">
+                                <h3 class="font-bold"><i class="fas fa-users mr-2"></i>Reunión Pública y Atalaya - Sábado</h3>
+                            </div>
+                            <div class="p-4 space-y-3">
+                                <div class="flex justify-between items-center p-2 bg-gray-50 rounded">
+                                    <span class="text-gray-600">Presidente:</span>
+                                    <span class="font-semibold">Próximo</span>
+                                </div>
+                                <div class="flex justify-between items-center p-2 bg-gray-50 rounded">
+                                    <span class="text-gray-600">Oración inicial:</span>
+                                    <span class="font-semibold">Próximo</span>
+                                </div>
+                                <div class="flex justify-between items-center p-2 bg-gray-50 rounded">
+                                    <span class="text-gray-600">Discurso público:</span>
+                                    <span class="font-semibold">Próximo</span>
+                                </div>
+                                <div class="flex justify-between items-center p-2 bg-gray-50 rounded">
+                                    <span class="text-gray-600">Conductor Atalaya:</span>
+                                    <span class="font-semibold">Jorge Mairena</span>
+                                </div>
+                                <div class="flex justify-between items-center p-2 bg-gray-50 rounded">
+                                    <span class=" text-gray-600">Lector:</span>
+                                    <span class="font-semibold">Próximo</span>
+                                </div>
+                                <div class="flex justify-between items-center p-2 bg-gray-50 rounded">
+                                    <span class="text-gray-600">Oración final:</span>
+                                    <span class="font-semibold">Próximo</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="semana2" class="week-content hidden">
+                    <div class="text-center py-10 text-gray-500">
+                        <i class="fas fa-calendar-alt text-6xl mb-4"></i>
+                        <p>Las asignaciones de la próxima semana serán publicadas pronto.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="gradient-bg text-white py-8 mt-8">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-3 gap-8 text-center md:text-left">
+                <div>
+                    <h3 class="font-bold text-xl mb-4">Salón del Reino</h3>
+                    <p class="text-blue-200">Rivas, Rivas, Nicaragua</p>
+                    <p class="text-blue-200 mt-2">Testigos de Jehová</p>
+                </div>
+                <div>
+                    <h3 class="font-bold text-xl mb-4">Reuniones</h3>
+                    <p class="text-blue-200">Miércoles: 5:30 PM</p>
+                    <p class="text-blue-200">Sábado: 5:30 PM</p>
+                </div>
+                <div>
+                    <h3 class="font-bold text-xl mb-4">Enlaces Rápidos</h3>
+                    <div class="flex flex-col gap-2">
+                        <a href="https://jw.org" target="_blank" class="text-blue-200 hover:text-white transition">
+                            <i class="fas fa-external-link-alt mr-2"></i>JW.ORG
+                        </a>
+                        <a href="#" onclick="openZoom()" class="text-blue-200 hover:text-white transition">
+                            <i class="fas fa-video mr-2"></i>Unirse a Zoom
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-blue-400 mt-8 pt-6 text-center">
+                <p class="text-blue-200">© 2025 Congregación de Rivas - Testigos de Jehová</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Tab functionality
+        function showTab(tabId) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Remove active state from all buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('border-blue-600', 'text-blue-600', 'bg-blue-50');
+                btn.classList.add('border-transparent');
+            });
+            
+            // Show selected tab
+            document.getElementById(tabId).classList.add('active');
+            
+            // Add active state to clicked button
+            document.querySelector(`[data-tab="" + tabId + ""]`).classList.add('border-blue-600', 'text-blue-600', 'bg-blue-50');
+            document.querySelector(`[data-tab="" + tabId + ""]`).classList.remove('border-transparent');
+        }
+
+        // Week selector functionality
+        function showWeek(weekId) {
+            document.querySelectorAll('.week-content').forEach(week => {
+                week.classList.add('hidden');
+            });
+            
+            document.querySelectorAll('.week-btn').forEach(btn => {
+                btn.classList.remove('bg-indigo-600', 'text-white');
+                btn.classList.add('bg-gray-200', 'text-gray-700');
+            });
+            
+            document.getElementById(weekId).classList.remove('hidden');
+            document.querySelector(`[data-week="" + weekId + ""]`).classList.add('bg-indigo-600', 'text-white');
+            document.querySelector(`[data-week="" + weekId + ""]`).classList.remove('bg-gray-200', 'text-gray-700');
+        }
+
+        // Open Zoom
+        function openZoom() {
+            const zoomUrl = 'https://zoom.us/j/2819144000?pwd=';
+            window.open(zoomUrl, '_blank');
+            
+            // Also show info alert
+            alert('ID de Reunión: 281 914 4000\nCódigo de Acceso: 288124');
+        }
+
+        // Open WhatsApp
+        function openWhatsApp() {
+            // Replace with actual group link
+            alert('El enlace del grupo de WhatsApp será proporcionado por los ancianos de la congregación.');
+        }
+
+        // Initialize first tab
+        document.addEventListener('DOMContentLoaded', function() {
+            showTab('anuncios');
+        });
+    </script>
+</body>
+</html>
